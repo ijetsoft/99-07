@@ -31,13 +31,11 @@ async function connectToMongo() {
 app.get('/', async (req, res) => {
   try {
     await connectToMongo();
-  const weathers = await Weather.find();
-  res.json(weathers);
-    /* res.json({
+    res.json({
       ok: true,
       message: 'Express + MongoDB Atlas app is running',
       mongo: mongoose.connection.readyState === 1,
-    }); */
+    }); 
   } catch (error) {
     res.status(503).json({
       ok: false,
@@ -45,6 +43,32 @@ app.get('/', async (req, res) => {
       error: error.message,
     });
   }
+});
+app.get('/api/add', async (req, res) => {
+    
+  /* const Weather = mongoose.model('Weather', {
+    temperature: Number,
+    city: String,
+    date: Date
+  }); */
+  let temperature = 22
+  let city = 'Berlin'
+  let date = new Date()
+  
+
+  const newWeather = new Weather({
+    temperature,
+    city,
+    date
+  });
+
+    await newWeather.save().then(() => console.log({newWeather}));
+    res.json(newWeather)
+})
+
+app.get('/api/list', async (req, res) => {
+  const weathers = await Weather.find();
+  res.json(weathers);
 });
 
 app.get('/health', async (req, res) => {
